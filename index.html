@@ -1,0 +1,1862 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth overflow-x-hidden" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Quad Matrix | Enterprise IT &amp; BPO Solutions</title>
+<link rel="icon" type="image/jpeg" href="Fav Icon.jpeg"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#ffa010",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#fff8f4",
+                        "tertiary-container": "#ff5000",
+                        "on-tertiary-container": "#ffe8d8",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#ffe8d0",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#c3c6d6",
+                        "surface-variant": "#ffe8d0",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-container-highest": "#ffe0c8",
+                        "on-secondary-fixed-variant": "#802000",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "on-surface-variant": "#434654",
+                        "on-secondary-container": "#d04000",
+                        "background": "#fffaf6",
+                        "secondary-fixed": "#ff8010",
+                        "surface-bright": "#fffaf6",
+                        "on-primary-fixed": "#001848",
+                        "primary": "#0040a0",
+                        "outline": "#737685",
+                        "secondary": "#ff5000",
+                        "on-background": "#1a0a00",
+                        "primary-fixed": "#dae2ff",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#fff0e8",
+                        "on-primary-fixed-variant": "#0040a0",
+                        "inverse-primary": "#b2c5ff",
+                        "surface-container-high": "#ffe8d8",
+                        "surface-tint": "#0c56d0",
+                        "on-primary-container": "#c4d2ff",
+                        "inverse-surface": "#1d3052",
+                        "surface": "#fffaf6",
+                        "secondary-container": "#ffe0d0",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb870",
+                        "on-surface": "#1a0a00",
+                        "primary-container": "#0052cc",
+                        "on-secondary-fixed": "#300800",
+                        "surface-dim": "#ffd0b0",
+                        "surface-container": "#fff0e8",
+                        "on-tertiary-fixed-variant": "#802000",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#300800",
+                        "tertiary": "#cc4400"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "unit": "8px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "headline-sm": ["Hanken Grotesk"],
+                        "display-lg-mobile": ["Hanken Grotesk"],
+                        "poppins": ["Poppins", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.04);
+        }
+        .lemon-gradient {
+            background: radial-gradient(circle at top right, #fff5ea 0%, #fffaf6 60%, #f5f7ff 100%);
+        }
+        .hero-new-gradient {
+            background: linear-gradient(135deg, #fff5ea 0%, #fff9f4 50%, #f5f7ff 100%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .cta-inner-glow {
+            box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+        }
+        .floating-ui-card {
+            animation: float-ui 6s ease-in-out infinite;
+        }
+        @keyframes float-ui {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        .floating-ui-card-delayed {
+            animation: float-ui 8s ease-in-out infinite;
+            animation-delay: 1s;
+        }
+        .site-header {
+            transition: padding 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                        background 0.35s ease,
+                        box-shadow 0.35s ease;
+        }
+        .site-header.is-scrolled {
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+        .site-header.is-scrolled .header-shell {
+            background: rgba(255, 255, 255, 0.92);
+            border-color: rgba(195, 198, 214, 0.5);
+            box-shadow: 0 8px 32px rgba(4, 27, 60, 0.08), 0 2px 8px rgba(0, 61, 155, 0.06);
+        }
+        .site-header.is-scrolled .header-logo {
+            height: 3rem;
+        }
+        .header-shell {
+            transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease;
+        }
+        .header-logo {
+            transition: height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .nav-pill {
+            position: relative;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            color: #434654;
+            transition: color 0.25s ease, background 0.25s ease;
+        }
+        .nav-pill:hover {
+            color: #0040a0;
+            background: rgba(0, 64, 160, 0.06);
+        }
+        .nav-pill.is-active {
+            color: #0040a0;
+            background: rgba(0, 64, 160, 0.1);
+            font-weight: 600;
+        }
+        .nav-cta {
+            background: linear-gradient(135deg, #0040a0 0%, #0052cc 100%);
+            box-shadow: 0 4px 14px rgba(0, 64, 160, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+        }
+        .nav-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(255, 80, 0, 0.35);
+        }
+        .nav-cta:active {
+            transform: translateY(0);
+        }
+        .mobile-nav-panel {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                        opacity 0.3s ease,
+                        margin-top 0.3s ease;
+        }
+        .mobile-nav-panel.is-open {
+            max-height: 24rem;
+            opacity: 1;
+            margin-top: 0.75rem;
+        }
+        .menu-toggle .icon-close {
+            display: none;
+        }
+        .menu-toggle.is-open .icon-menu {
+            display: none;
+        }
+        .menu-toggle.is-open .icon-close {
+            display: inline-flex;
+        }
+        .trust-section {
+            background: radial-gradient(circle at top right, rgba(255, 128, 16, 0.1) 0%, rgba(255, 250, 246, 0.95) 40%, #fffaf6 100%);
+        }
+        .trust-spotlight {
+            background: linear-gradient(120deg, rgba(0, 64, 160, 0.08), rgba(255, 128, 16, 0.12));
+            border: 1px solid rgba(255, 128, 16, 0.2);
+            box-shadow: 0 16px 40px rgba(26, 10, 0, 0.08);
+        }
+        .trust-card {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(255, 128, 16, 0.15);
+            box-shadow: 0 8px 24px rgba(26, 10, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+        }
+        .trust-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 36px rgba(255, 80, 0, 0.12);
+            border-color: rgba(255, 80, 0, 0.3);
+        }
+        .trust-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #0040a0 0%, #ff8010 50%, #ffa010 100%);
+            opacity: 0;
+            transition: opacity 0.28s ease;
+        }
+        .trust-card:hover::before {
+            opacity: 1;
+        }
+        .trust-icon {
+            background: linear-gradient(160deg, rgba(0, 64, 160, 0.1) 0%, rgba(255, 128, 16, 0.2) 100%);
+            border: 1px solid rgba(255, 80, 0, 0.18);
+        }
+        .trust-card-tag {
+            background: rgba(255, 80, 0, 0.08);
+            border: 1px solid rgba(255, 80, 0, 0.18);
+        }
+        .trust-card-link {
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+        .trust-card:hover .trust-card-link {
+            color: #0040a0;
+            transform: translateX(2px);
+        }
+        .service-card {
+            position: relative;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            box-shadow: 0 12px 40px rgba(4, 27, 60, 0.08);
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                        box-shadow 0.35s ease,
+                        border-color 0.35s ease,
+                        background 0.35s ease;
+        }
+        .service-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(600px circle at var(--x, 20%) var(--y, 20%), rgba(255, 80, 0, 0.12), transparent 40%);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+        .service-card:hover::before {
+            opacity: 1;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.72);
+            border-color: rgba(255, 128, 16, 0.4);
+            box-shadow: 0 22px 56px rgba(26, 10, 0, 0.12);
+        }
+        .service-icon {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(195, 198, 214, 0.35);
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                        background 0.35s ease,
+                        border-color 0.35s ease,
+                        color 0.35s ease;
+        }
+        .service-card:hover .service-icon {
+            transform: translateY(-2px) scale(1.02);
+            border-color: rgba(255, 80, 0, 0.3);
+        }
+        .service-media {
+            position: relative;
+            height: 9.5rem;
+            border-radius: 1rem;
+            overflow: hidden;
+            margin-bottom: 1.25rem;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+        }
+        .service-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.45s ease;
+        }
+        .service-media::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(29, 48, 82, 0.35) 100%);
+        }
+        .service-card:hover .service-media img {
+            transform: scale(1.05);
+        }
+        .service-link {
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+        .service-card:hover .service-link {
+            transform: translateX(2px);
+            opacity: 0.95;
+        }
+        .trust-keyword {
+            border: 1px solid rgba(195, 198, 214, 0.4);
+            background: rgba(255, 255, 255, 0.75);
+        }
+        
+        /* Premium Why Choose Us Styles */
+        .why-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .why-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 24px 48px rgba(4, 27, 60, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+        }
+        .why-icon-wrapper {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+        .why-card:hover .why-icon-wrapper {
+            transform: scale(1.12) rotate(6deg);
+            box-shadow: 0 0 20px var(--glow-color, rgba(255, 255, 255, 0.2));
+        }
+        
+        /* FAQ Accordion Styles */
+        .faq-content {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease;
+        }
+        .faq-icon {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .faq-item.is-active {
+            border-color: rgba(255, 80, 0, 0.3);
+            box-shadow: 0 4px 20px rgba(255, 80, 0, 0.06);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        .faq-item.is-active .faq-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="bg-background font-body-md text-on-surface lemon-gradient overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="site-header fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 lg:px-8 pt-4 md:pt-5" id="site-header">
+<div class="header-shell max-w-container-max mx-auto rounded-2xl border border-white/40 bg-white/70 backdrop-blur-2xl shadow-[0_4px_24px_rgba(4,27,60,0.06)] px-4 sm:px-6 lg:px-8 py-3">
+<nav class="flex items-center justify-between gap-4" aria-label="Main navigation">
+<a class="flex items-center shrink-0 z-10" href="#hero" aria-label="Q Matrix Software Solutions home">
+<img alt="Q Matrix Software Solutions Pvt Ltd" class="header-logo h-14 sm:h-16 w-auto object-contain" src="QMatrix- Logo.jpeg"/>
+</a>
+<div class="hidden lg:flex items-center justify-center flex-1 px-4">
+<div class="flex items-center gap-1 p-1 rounded-full bg-surface-container-low/80 border border-outline-variant/30">
+<a class="nav-pill is-active font-poppins" href="#services">Solutions</a>
+<a class="nav-pill font-poppins" href="#about">Consulting</a>
+<a class="nav-pill font-poppins" href="#why-choose-us">Enterprise</a>
+<a class="nav-pill font-poppins" href="#testimonials">Case Studies</a>
+<a class="nav-pill font-poppins" href="#about">About Us</a>
+</div>
+</div>
+<div class="flex items-center gap-2 sm:gap-3 shrink-0">
+<button onclick="openLeadModal()" class="nav-cta hidden sm:inline-flex items-center gap-2 text-on-primary px-5 py-2.5 rounded-full font-poppins text-sm font-semibold cta-inner-glow border-none cursor-pointer">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+Contact Sales
+</button>
+<button aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle menu" class="menu-toggle lg:hidden flex items-center justify-center w-11 h-11 rounded-xl bg-surface-container-low text-primary border border-outline-variant/40 hover:bg-surface-container-high transition-colors" id="menu-toggle" type="button">
+<span class="material-symbols-outlined icon-menu text-[24px]">menu</span>
+<span class="material-symbols-outlined icon-close text-[24px]">close</span>
+</button>
+</div>
+</nav>
+<div class="mobile-nav-panel lg:hidden" id="mobile-nav">
+<div class="pt-2 pb-1 border-t border-outline-variant/30 mt-3">
+<div class="flex flex-col gap-1">
+<a class="nav-pill is-active font-poppins" href="#services">Solutions</a>
+<a class="nav-pill font-poppins" href="#about">Consulting</a>
+<a class="nav-pill font-poppins" href="#why-choose-us">Enterprise</a>
+<a class="nav-pill font-poppins" href="#testimonials">Case Studies</a>
+<a class="nav-pill font-poppins" href="#about">About Us</a>
+</div>
+<button onclick="openLeadModal()" class="nav-cta mt-4 flex sm:hidden items-center justify-center gap-2 w-full text-on-primary px-5 py-3 rounded-xl font-poppins text-sm font-semibold cta-inner-glow cursor-pointer border-none bg-gradient-to-r from-primary to-secondary-fixed">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+Contact Sales
+</button>
+</div>
+</div>
+</div>
+</header>
+<main class="pt-24 md:pt-28">
+<!-- Hero Section -->
+<section id="hero" class="relative min-h-[90vh] flex items-center overflow-hidden hero-new-gradient py-20 px-4 sm:px-6 lg:px-8 xl:px-16">
+<!-- Abstract Shapes -->
+<div class="absolute top-0 right-0 w-1/3 h-1/3 bg-primary/5 rounded-full blur-[120px] -mr-20 -mt-20"></div>
+<div class="absolute bottom-0 left-0 w-1/4 h-1/4 bg-secondary/10 rounded-full blur-[100px] -ml-20 -mb-20"></div>
+<div class="max-w-container-max mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-16 items-center relative z-10">
+<!-- Left Content -->
+<div class="lg:col-span-6 flex flex-col items-start">
+<div class="flex flex-wrap gap-3 mb-8">
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/60 backdrop-blur-md border border-white/40 shadow-sm font-poppins text-xs font-semibold text-primary">
+<span class="material-symbols-outlined text-sm">workspace_premium</span> 10+ Years Experience
+                        </div>
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/60 backdrop-blur-md border border-white/40 shadow-sm font-poppins text-xs font-semibold text-primary">
+<span class="material-symbols-outlined text-sm">verified</span> Trusted Business Solutions
+                        </div>
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/60 backdrop-blur-md border border-white/40 shadow-sm font-poppins text-xs font-semibold text-primary">
+<span class="material-symbols-outlined text-sm">location_on</span> Hyderabad Based Operations
+                        </div>
+</div>
+<h1 class="font-poppins text-4xl lg:text-5xl xl:text-6xl font-bold text-on-surface mb-6 leading-[1.15]">
+                        Empowering Businesses with <span class="text-primary">IT Services</span>, Medical Coding &amp; Workforce Solutions
+                    </h1>
+<p class="font-poppins text-lg text-on-surface-variant mb-10 max-w-xl leading-relaxed">
+                        Quad Matrix Software Solutions Pvt Ltd delivers scalable IT services, healthcare medical coding, BPO operations, and outsourcing solutions for growing businesses across Hyderabad and India.
+                    </p>
+<div class="flex flex-wrap gap-4">
+<button onclick="openLeadModal()" class="inline-flex items-center justify-center bg-primary text-on-primary px-8 py-4 rounded-xl font-poppins font-semibold shadow-lg shadow-primary/20 hover:translate-y-[-2px] hover:shadow-xl transition-all duration-300 border-none cursor-pointer">
+                            Get Free Consultation
+</button>
+<a href="#services" class="inline-flex items-center justify-center bg-white/80 backdrop-blur-md text-primary border border-primary/20 px-8 py-4 rounded-xl font-poppins font-semibold hover:bg-white transition-all duration-300">
+                            Explore Services
+</a>
+</div>
+</div>
+<!-- Right Content (Illustration + Floating UI) -->
+<div class="lg:col-span-6 relative flex justify-center items-center">
+<div class="relative w-full max-w-[600px]">
+<!-- Main Illustration -->
+<div class="glass-card p-6 rounded-[2.5rem] relative z-20 overflow-hidden group">
+<img alt="Enterprise Solutions" class="w-full h-auto rounded-2xl transition-transform duration-700 group-hover:scale-[1.02]" src="https://lh3.googleusercontent.com/aida/ADBb0ug8lP7omCHzOCE9ehjUnnN_TqKFWricSvYU5ZjOKXJYo_h1QkJY_LvXI73powoXdgEK_i212CEHDi_z64MOb0r20_nuAQKmgXJH8dHUH0p9Fr9AbrsPPz3D6mEcSmhCmaiJh8KHS6iG3nnavEXitPIQrTlV7xAE4Hf6QfoMZLqwOouGFXVwm5eTTpFzzdkEh4JnbsLPbP-oyLKbHSWhxYHIv-xuhWI9EcxQb0eIvhUczyQqJeyFUmhttQo"/>
+</div>
+<!-- Floating UI Elements -->
+<div class="absolute -top-10 -right-4 z-30 floating-ui-card hidden sm:block">
+<div class="bg-white/90 backdrop-blur-xl p-4 rounded-2xl shadow-xl border border-white/50 flex items-center gap-4 min-w-[180px]">
+<div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
+<span class="material-symbols-outlined">analytics</span>
+</div>
+<div>
+<div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Cloud Analytics</div>
+<div class="text-sm font-bold text-slate-800">99.9% Uptime</div>
+</div>
+</div>
+</div>
+<div class="absolute -bottom-6 -left-10 z-30 floating-ui-card-delayed hidden sm:block">
+<div class="bg-white/90 backdrop-blur-xl p-4 rounded-2xl shadow-xl border border-white/50 flex items-center gap-4 min-w-[200px]">
+<div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-600">
+<span class="material-symbols-outlined">health_metrics</span>
+</div>
+<div>
+<div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Medical Accuracy</div>
+<div class="text-sm font-bold text-slate-800">Certified Coding</div>
+</div>
+</div>
+</div>
+<!-- Decor Glows -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-primary/10 rounded-full blur-[80px] -z-10"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Trust Bar -->
+<section id="trust" aria-labelledby="trust-bar-heading" class="trust-section relative py-16 md:py-20 overflow-hidden border-y border-secondary-fixed/20">
+<div class="absolute -top-20 right-0 w-72 h-72 rounded-full bg-secondary-fixed/40 blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-24 left-0 w-64 h-64 rounded-full bg-primary-fixed/35 blur-3xl pointer-events-none"></div>
+<div class="relative px-4 md:px-8 lg:px-8 xl:px-16 max-w-container-max mx-auto">
+<div class="trust-spotlight rounded-3xl p-6 md:p-8 lg:p-10 mb-6">
+<div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 lg:gap-8">
+<div>
+<p class="font-poppins text-xs font-semibold uppercase tracking-[0.22em] text-primary mb-3">Trusted IT &amp; BPO Partner</p>
+<h2 class="font-poppins text-2xl md:text-3xl font-semibold text-on-surface leading-tight" id="trust-bar-heading">Enterprise Trust, Built in Hyderabad</h2>
+<p class="font-poppins text-sm md:text-base text-on-surface-variant mt-3 max-w-2xl">Trusted IT company Hyderabad delivering certified medical coding services and professional BPO outsourcing India teams can scale with confidence.</p>
+</div>
+<div class="inline-flex items-center gap-2 rounded-full bg-white/80 border border-outline-variant/40 px-4 py-2 self-start lg:self-center">
+<span class="w-2.5 h-2.5 rounded-full bg-primary animate-pulse"></span>
+<span class="font-poppins text-sm font-medium text-on-surface">Serving Global Clients</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-5">
+<article class="trust-card p-5 md:p-6 rounded-2xl">
+<div class="flex items-center justify-between mb-4">
+<div class="trust-icon shrink-0 w-12 h-12 rounded-xl flex items-center justify-center text-primary">
+<span aria-hidden="true" class="material-symbols-outlined text-[24px]">handshake</span>
+</div>
+<span class="trust-card-tag rounded-full px-3 py-1 font-poppins text-[11px] font-semibold uppercase tracking-wider text-primary">Enterprise</span>
+</div>
+<div class="min-w-0">
+<h3 class="font-poppins text-base md:text-[17px] font-semibold text-on-surface mb-2 leading-snug">Trusted IT &amp; BPO Partner</h3>
+<p class="font-poppins text-xs md:text-sm text-on-surface-variant leading-relaxed">Reliable delivery model for secure IT services and high-quality BPO operations.</p>
+<button class="trust-card-link mt-4 inline-flex items-center gap-1 font-poppins text-xs font-semibold text-on-surface-variant" data-modal-target="partner">Learn More <span class="material-symbols-outlined text-[16px]">arrow_forward</span></button>
+</div>
+</article>
+<article class="trust-card p-5 md:p-6 rounded-2xl">
+<div class="flex items-center justify-between mb-4">
+<div class="trust-icon shrink-0 w-12 h-12 rounded-xl flex items-center justify-center text-primary">
+<span aria-hidden="true" class="material-symbols-outlined text-[24px]">verified</span>
+</div>
+<span class="trust-card-tag rounded-full px-3 py-1 font-poppins text-[11px] font-semibold uppercase tracking-wider text-primary">Compliance</span>
+</div>
+<div class="min-w-0">
+<h3 class="font-poppins text-base md:text-[17px] font-semibold text-on-surface mb-2 leading-snug">Certified Medical Coding Experts</h3>
+<p class="font-poppins text-xs md:text-sm text-on-surface-variant leading-relaxed">Certified medical coding services with compliance-first quality and audit readiness.</p>
+<button class="trust-card-link mt-4 inline-flex items-center gap-1 font-poppins text-xs font-semibold text-on-surface-variant" data-modal-target="medical-coding-trust">Learn More <span class="material-symbols-outlined text-[16px]">arrow_forward</span></button>
+</div>
+</article>
+<article class="trust-card p-5 md:p-6 rounded-2xl">
+<div class="flex items-center justify-between mb-4">
+<div class="trust-icon shrink-0 w-12 h-12 rounded-xl flex items-center justify-center text-primary">
+<span aria-hidden="true" class="material-symbols-outlined text-[24px]">location_on</span>
+</div>
+<span class="trust-card-tag rounded-full px-3 py-1 font-poppins text-[11px] font-semibold uppercase tracking-wider text-primary">Local Presence</span>
+</div>
+<div class="min-w-0">
+<h3 class="font-poppins text-base md:text-[17px] font-semibold text-on-surface mb-2 leading-snug">Hyderabad Based Company</h3>
+<p class="font-poppins text-xs md:text-sm text-on-surface-variant leading-relaxed">A Hyderabad-based team combining local expertise with global service standards.</p>
+<button class="trust-card-link mt-4 inline-flex items-center gap-1 font-poppins text-xs font-semibold text-on-surface-variant" data-modal-target="hyderabad-presence">Learn More <span class="material-symbols-outlined text-[16px]">arrow_forward</span></button>
+</div>
+</article>
+<article class="trust-card p-5 md:p-6 rounded-2xl">
+<div class="flex items-center justify-between mb-4">
+<div class="trust-icon shrink-0 w-12 h-12 rounded-xl flex items-center justify-center text-primary">
+<span aria-hidden="true" class="material-symbols-outlined text-[24px]">groups</span>
+</div>
+<span class="trust-card-tag rounded-full px-3 py-1 font-poppins text-[11px] font-semibold uppercase tracking-wider text-primary">Scalability</span>
+</div>
+<div class="min-w-0">
+<h3 class="font-poppins text-base md:text-[17px] font-semibold text-on-surface mb-2 leading-snug">Scalable Workforce Solutions</h3>
+<p class="font-poppins text-xs md:text-sm text-on-surface-variant leading-relaxed">Elastic workforce scaling for project surges, long-term operations, and hybrid teams.</p>
+<button class="trust-card-link mt-4 inline-flex items-center gap-1 font-poppins text-xs font-semibold text-on-surface-variant" data-modal-target="workforce">Learn More <span class="material-symbols-outlined text-[16px]">arrow_forward</span></button>
+</div>
+</article>
+</div>
+<div class="flex flex-wrap items-center justify-center gap-3 md:gap-4 mt-8">
+<span class="trust-keyword rounded-full px-4 py-2 font-poppins text-xs md:text-sm font-medium text-on-surface-variant">Trusted IT company Hyderabad</span>
+<span class="trust-keyword rounded-full px-4 py-2 font-poppins text-xs md:text-sm font-medium text-on-surface-variant">Certified medical coding services</span>
+<span class="trust-keyword rounded-full px-4 py-2 font-poppins text-xs md:text-sm font-medium text-on-surface-variant">Professional BPO outsourcing India</span>
+</div>
+</div>
+</section>
+<!-- About Us -->
+<section id="about" class="relative py-8 sm:py-16 lg:py-24 overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-b from-white via-surface-container-low/60 to-white pointer-events-none"></div>
+<div class="absolute -top-24 left-0 w-72 h-72 rounded-full bg-primary-fixed/60 blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-24 right-0 w-72 h-72 rounded-full bg-secondary-fixed/50 blur-3xl pointer-events-none"></div>
+<div class="relative px-4 sm:px-6 lg:px-8 xl:px-16 max-w-container-max mx-auto">
+<div class="grid grid-cols-12 gap-6 sm:gap-8 lg:gap-16 items-start">
+<div class="col-span-12 lg:col-span-6">
+<div class="inline-flex items-center gap-2 rounded-full bg-white/80 border border-outline-variant/40 px-3 py-1 sm:px-4 sm:py-1.5">
+<span class="material-symbols-outlined text-primary text-[16px] sm:text-[18px]">workspace_premium</span>
+<span class="font-poppins text-xs font-semibold uppercase tracking-[0.18em] text-on-surface-variant">About Us</span>
+</div>
+<h2 class="font-poppins text-2xl sm:text-3xl lg:text-4xl font-semibold text-on-surface mt-4 sm:mt-5 leading-tight">
+Driving digital growth through technology &amp; talent
+</h2>
+<p class="font-poppins text-xs sm:text-sm md:text-base text-on-surface-variant mt-3 sm:mt-4 leading-relaxed max-w-xl">
+At Quad Matrix, we bridge the gap between complex business challenges and innovative software solutions. Our integrated approach combines IT consulting, BPO operations, and certified medical coding to drive measurable growth for global clients.
+</p>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mt-6 sm:mt-8">
+<div class="p-4 sm:p-5 rounded-2xl bg-white/90 backdrop-blur border border-outline-variant/30 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-3">
+<span class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[20px] sm:text-[22px]">insights</span>
+</span>
+<h3 class="font-poppins text-xs sm:text-sm font-semibold text-on-surface">Outcome-first delivery</h3>
+</div>
+<p class="font-poppins text-xs text-on-surface-variant leading-relaxed">Clear KPIs, transparent execution, and measurable impact across engagements.</p>
+</div>
+<div class="p-4 sm:p-5 rounded-2xl bg-white/90 backdrop-blur border border-outline-variant/30 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-3">
+<span class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[20px] sm:text-[22px]">security</span>
+</span>
+<h3 class="font-poppins text-xs sm:text-sm font-semibold text-on-surface">Security &amp; compliance</h3>
+</div>
+<p class="font-poppins text-xs text-on-surface-variant leading-relaxed">HIPAA-aligned practices, data governance, and enterprise-grade protection.</p>
+</div>
+<div class="p-4 sm:p-5 rounded-2xl bg-white/90 backdrop-blur border border-outline-variant/30 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-3">
+<span class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[20px] sm:text-[22px]">group_work</span>
+</span>
+<h3 class="font-poppins text-xs sm:text-sm font-semibold text-on-surface">Hybrid team model</h3>
+</div>
+<p class="font-poppins text-xs text-on-surface-variant leading-relaxed">Teams that integrate with your workflows and scale up quickly when needed.</p>
+</div>
+<div class="p-4 sm:p-5 rounded-2xl bg-white/90 backdrop-blur border border-outline-variant/30 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-3">
+<span class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[20px] sm:text-[22px]">location_on</span>
+</span>
+<h3 class="font-poppins text-xs sm:text-sm font-semibold text-on-surface">Hyderabad delivery hub</h3>
+</div>
+<p class="font-poppins text-xs text-on-surface-variant leading-relaxed">Local leadership with global delivery standards and always-on operational support.</p>
+</div>
+</div>
+</div>
+
+<div class="col-span-12 lg:col-span-6">
+<div class="relative rounded-2xl sm:rounded-3xl lg:rounded-[2.5rem] overflow-hidden border border-white/60 shadow-lg sm:shadow-2xl">
+<img alt="Team Collaboration" class="w-full h-[240px] sm:h-[320px] md:h-[400px] lg:h-[520px] object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrELsNxL-NQRRCWWhwYreBhVGa9BEm-r4DAqPQjh-M5sZOArp3ib1E7n7jL1HmZP14mKpFmw6i9TVYiZ_k4xpbGeRQuxAjaAvxZW1tHkoFdGX-5QR0eTBLZ-zSJJ5VCJzD2GBGfUaRebO5fatk1Oh8MXq3n_nMtPt_7C_v2vp5IzTPCG-orjvXo8rSqDchAbGdrbwkJeg_H81LetCCgvneoqz97pCUvBsZQZsLnzi37DSCi2vjctUlj-a_nLW3jBCr0Sprmz7OGrnE"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent"></div>
+<div class="absolute bottom-2 left-2 right-2 sm:bottom-4 sm:left-4 sm:right-4">
+<div class="grid grid-cols-12 gap-2">
+<div class="col-span-12 sm:col-span-7 rounded-lg sm:rounded-xl lg:rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 p-2 sm:p-3 lg:p-4">
+<p class="font-poppins text-[9px] sm:text-[10px] uppercase tracking-[0.15em] text-white/70 mb-0.5">Unified delivery</p>
+<p class="font-poppins text-[10px] sm:text-xs lg:text-sm font-semibold text-white leading-tight">IT Services • Medical Coding • BPO Operations</p>
+</div>
+<div class="col-span-12 sm:col-span-5 rounded-lg sm:rounded-xl lg:rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 p-2 sm:p-3 lg:p-4 flex items-center justify-between">
+<div>
+<p class="font-poppins text-[9px] sm:text-[10px] uppercase tracking-[0.15em] text-white/70 mb-0.5">Satisfaction</p>
+<p class="font-poppins text-[10px] sm:text-xs lg:text-sm font-semibold text-white">98%</p>
+</div>
+<span class="material-symbols-outlined text-white text-xl sm:text-2xl lg:text-3xl">verified</span>
+</div>
+</div>
+</div>
+</div>
+
+<div class="mt-5 sm:mt-6 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+<div class="rounded-xl sm:rounded-2xl bg-white border border-outline-variant/30 shadow-sm p-3 sm:p-4 lg:p-5">
+<p class="font-poppins text-[9px] sm:text-[10px] uppercase tracking-[0.15em] text-on-surface-variant mb-1 sm:mb-2">Professionals</p>
+<p class="font-poppins text-xl sm:text-2xl font-semibold text-primary">500+</p>
+<p class="font-poppins text-xs text-on-surface-variant mt-1">Skilled professionals</p>
+</div>
+<div class="rounded-xl sm:rounded-2xl bg-white border border-outline-variant/30 shadow-sm p-3 sm:p-4 lg:p-5">
+<p class="font-poppins text-[9px] sm:text-[10px] uppercase tracking-[0.15em] text-on-surface-variant mb-1 sm:mb-2">IT Delivery</p>
+<p class="font-poppins text-xl sm:text-2xl font-semibold text-primary">120+</p>
+<p class="font-poppins text-xs text-on-surface-variant mt-1">IT projects delivered</p>
+</div>
+<div class="rounded-xl sm:rounded-2xl bg-white border border-outline-variant/30 shadow-sm p-3 sm:p-4 lg:p-5">
+<p class="font-poppins text-[9px] sm:text-[10px] uppercase tracking-[0.15em] text-on-surface-variant mb-1 sm:mb-2">Healthcare</p>
+<p class="font-poppins text-xl sm:text-2xl font-semibold text-primary">50+</p>
+<p class="font-poppins text-xs text-on-surface-variant mt-1">Medical experts</p>
+</div>
+<div class="rounded-xl sm:rounded-2xl bg-primary text-on-primary shadow-md p-3 sm:p-4 lg:p-5">
+<p class="font-poppins text-[9px] sm:text-[10px] uppercase tracking-[0.15em] text-primary-fixed mb-1 sm:mb-2">Client Trust</p>
+<p class="font-poppins text-xl sm:text-2xl font-semibold">98%</p>
+<p class="font-poppins text-xs text-primary-fixed/90 mt-1">Client satisfaction</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Grid -->
+<section id="services" class="py-12 sm:py-20 lg:py-24 bg-surface-container/30">
+<div class="px-4 sm:px-6 lg:px-8 xl:px-16 max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-md text-2xl sm:text-headline-md text-on-surface mb-4">Comprehensive Solutions Portfolio</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">Specialized services designed to scale your business efficiency and technical capabilities.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-gutter">
+<!-- IT Services -->
+<div class="service-card p-8 rounded-[2rem] flex flex-col group">
+<div class="service-media">
+<img alt="IT services dashboard and software team" src="IT_Services_related_image._202605271636.jpeg"/>
+</div>
+<div class="service-icon w-14 h-14 rounded-2xl flex items-center justify-center mb-6 text-primary">
+<span class="material-symbols-outlined">developer_mode</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-4">IT Services</h3>
+<ul class="space-y-3 mb-8 flex-grow">
+<li class="flex items-center gap-2 font-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[18px] text-primary">check_circle</span> Web &amp; App Development</li>
+<li class="flex items-center gap-2 font-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[18px] text-primary">check_circle</span> Cloud Infrastructure</li>
+<li class="flex items-center gap-2 font-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[18px] text-primary">check_circle</span> CRM Implementation</li>
+<li class="flex items-center gap-2 font-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[18px] text-primary">check_circle</span> Cyber Security</li>
+</ul>
+<button class="service-link text-primary font-label-md text-label-md flex items-center gap-2 text-left" data-modal-target="service-it">Learn More <span class="material-symbols-outlined">arrow_forward</span></button>
+</div>
+<!-- BPO Services -->
+<div class="service-card p-8 rounded-[2rem] flex flex-col group">
+<div class="service-media">
+<img alt="BPO customer support and operations center" src="BPO_Services_202605271637.jpeg"/>
+</div>
+<div class="service-icon w-14 h-14 rounded-2xl flex items-center justify-center mb-6 text-secondary">
+<span class="material-symbols-outlined">support_agent</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-4">BPO Services</h3>
+<ul class="space-y-3 mb-8 flex-grow">
+<li class="flex items-center gap-2 font-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[18px] text-secondary">check_circle</span> Back Office Support</li>
+<li class="flex items-center gap-2 font-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[18px] text-secondary">check_circle</span> Data Processing</li>
+<li class="flex items-center gap-2 font-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[18px] text-secondary">check_circle</span> Customer Care</li>
+<li class="flex items-center gap-2 font-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[18px] text-secondary">check_circle</span> Tech Support</li>
+</ul>
+<button class="service-link text-secondary font-label-md text-label-md flex items-center gap-2 text-left" data-modal-target="service-bpo">Learn More <span class="material-symbols-outlined">arrow_forward</span></button>
+</div>
+<!-- Medical Coding -->
+<div class="service-card p-8 rounded-[2rem] flex flex-col group">
+<div class="service-media">
+<img alt="Medical coding and healthcare documentation review" src="Medical_Coding_images_202605271640.jpeg"/>
+</div>
+<div class="service-icon w-14 h-14 rounded-2xl flex items-center justify-center mb-6 text-error">
+<span class="material-symbols-outlined">emergency</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-4">Medical Coding</h3>
+<ul class="space-y-3 mb-8 flex-grow">
+<li class="flex items-center gap-2 font-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[18px] text-error">check_circle</span> CPC Certified Coding</li>
+<li class="flex items-center gap-2 font-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[18px] text-error">check_circle</span> Revenue Cycle (RCM)</li>
+<li class="flex items-center gap-2 font-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[18px] text-error">check_circle</span> ICD-10 Compliance</li>
+<li class="flex items-center gap-2 font-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[18px] text-error">check_circle</span> Audit &amp; Consulting</li>
+</ul>
+<button class="service-link text-error font-label-md text-label-md flex items-center gap-2 text-left" data-modal-target="service-medical">Learn More <span class="material-symbols-outlined">arrow_forward</span></button>
+</div>
+<!-- Staffing -->
+<div class="service-card p-8 rounded-[2rem] flex flex-col group">
+<div class="service-media">
+<img alt="Professional staffing and hiring solutions" src="Staffing_images_202605271645.jpeg"/>
+</div>
+<div class="service-icon w-14 h-14 rounded-2xl flex items-center justify-center mb-6 text-tertiary">
+<span class="material-symbols-outlined">badge</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-4">Staffing</h3>
+<ul class="space-y-3 mb-8 flex-grow">
+<li class="flex items-center gap-2 font-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[18px] text-tertiary">check_circle</span> IT Talent Acquisition</li>
+<li class="flex items-center gap-2 font-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[18px] text-tertiary">check_circle</span> Remote Team Setup</li>
+<li class="flex items-center gap-2 font-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[18px] text-tertiary">check_circle</span> Managed Services</li>
+<li class="flex items-center gap-2 font-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[18px] text-tertiary">check_circle</span> Executive Search</li>
+</ul>
+<button class="service-link text-tertiary font-label-md text-label-md flex items-center gap-2 text-left" data-modal-target="service-staffing">Learn More <span class="material-symbols-outlined">arrow_forward</span></button>
+</div>
+</div>
+</div>
+</section>
+<!-- Why Choose Us -->
+<section id="why-choose-us" class="py-12 sm:py-20 lg:py-24 bg-[#0a0500] text-white relative overflow-hidden">
+<!-- Spotlight Glow Effects -->
+<div class="absolute top-1/2 left-0 w-[500px] h-[500px] rounded-full bg-primary/15 blur-[120px] pointer-events-none -translate-y-1/2 -translate-x-1/3"></div>
+<div class="absolute top-1/2 right-0 w-[400px] h-[400px] rounded-full blur-[120px] pointer-events-none -translate-y-1/2 translate-x-1/4" style="background: rgba(255,80,0,0.12);"></div>
+<div class="absolute bottom-0 right-0 w-[300px] h-[300px] rounded-full blur-[80px] pointer-events-none" style="background: rgba(255,128,16,0.08);"></div>
+
+<div class="px-4 sm:px-6 lg:px-8 xl:px-16 max-w-container-max mx-auto relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+<!-- Left Side: Dynamic Showcase Header -->
+<div class="lg:col-span-4 lg:sticky lg:top-28">
+<div class="inline-flex items-center gap-2 rounded-full bg-white/5 border border-white/10 px-4 py-1.5 mb-6">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed"></span>
+<span class="font-poppins text-xs font-semibold uppercase tracking-[0.2em] text-secondary-fixed-dim">Why Choose Us</span>
+</div>
+<h2 class="font-poppins text-3xl md:text-4xl lg:text-5xl font-bold leading-tight mb-6">
+Our Strategic <br/>
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-fixed-dim to-secondary-fixed-dim">Advantages</span>
+</h2>
+<p class="font-poppins text-sm md:text-base text-slate-400 leading-relaxed mb-8">
+We align bleeding-edge technology solutions, deep domain expertise, and highly-scalable operations to optimize your business outcomes and efficiency.
+</p>
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-4 bg-white/5 border border-white/10 rounded-2xl p-4">
+<div class="text-3xl font-extrabold text-primary-fixed-dim">99%</div>
+<div class="text-xs text-slate-300 font-poppins">Customer satisfaction rating across multi-year engagements.</div>
+</div>
+<div class="flex items-center gap-4 bg-white/5 border border-white/10 rounded-2xl p-4">
+<div class="text-3xl font-extrabold text-secondary-fixed-dim">24/7</div>
+<div class="text-xs text-slate-300 font-poppins">Round-the-clock proactive management and operational workflows.</div>
+</div>
+</div>
+</div>
+
+<!-- Right Side: Redesigned Premium Cards Grid -->
+<div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Quality-Driven -->
+<div class="why-card p-8 rounded-3xl group" style="--glow-color: rgba(0, 82, 204, 0.35);">
+<div class="why-icon-wrapper w-14 h-14 rounded-2xl flex items-center justify-center mb-6 text-primary-fixed-dim">
+<span class="material-symbols-outlined text-[28px]">workspace_premium</span>
+</div>
+<h4 class="font-poppins text-lg font-bold text-white mb-3">Quality-Driven</h4>
+<p class="font-poppins text-xs md:text-sm text-slate-400 leading-relaxed">
+Rigorous QA protocols, continuous feedback loops, and adherence to top international standards across all delivery centers.
+</p>
+</div>
+
+<!-- Cost Effective -->
+<div class="why-card p-8 rounded-3xl group" style="--glow-color: rgba(255, 128, 16, 0.4);">
+<div class="why-icon-wrapper w-14 h-14 rounded-2xl flex items-center justify-center mb-6 text-secondary-fixed-dim">
+<span class="material-symbols-outlined text-[28px]">savings</span>
+</div>
+<h4 class="font-poppins text-lg font-bold text-white mb-3">Cost Effective</h4>
+<p class="font-poppins text-xs md:text-sm text-slate-400 leading-relaxed">
+Optimized operational costs through secure offshore efficiency without compromising on performance, timeline, or scale.
+</p>
+</div>
+
+<!-- 24/7 Availability -->
+<div class="why-card p-8 rounded-3xl group" style="--glow-color: rgba(255, 255, 255, 0.2);">
+<div class="why-icon-wrapper w-14 h-14 rounded-2xl flex items-center justify-center mb-6 text-white">
+<span class="material-symbols-outlined text-[28px]">update</span>
+</div>
+<h4 class="font-poppins text-lg font-bold text-white mb-3">24/7 Availability</h4>
+<p class="font-poppins text-xs md:text-sm text-slate-400 leading-relaxed">
+Continuous round-the-clock support and hybrid operations ensuring business flows smoothly across all timezones.
+</p>
+</div>
+
+<!-- Data Security -->
+<div class="why-card p-8 rounded-3xl group" style="--glow-color: rgba(239, 68, 68, 0.35);">
+<div class="why-icon-wrapper w-14 h-14 rounded-2xl flex items-center justify-center mb-6 text-red-400">
+<span class="material-symbols-outlined text-[28px]">verified_user</span>
+</div>
+<h4 class="font-poppins text-lg font-bold text-white mb-3">Data Security</h4>
+<p class="font-poppins text-xs md:text-sm text-slate-400 leading-relaxed">
+Enterprise-grade encryption, rigorous security compliance protocols, and strict HIPAA alignment for healthcare records.
+</p>
+</div>
+
+<!-- Proven Results -->
+<div class="why-card p-8 rounded-3xl group" style="--glow-color: rgba(59, 130, 246, 0.35);">
+<div class="why-icon-wrapper w-14 h-14 rounded-2xl flex items-center justify-center mb-6 text-blue-400">
+<span class="material-symbols-outlined text-[28px]">query_stats</span>
+</div>
+<h4 class="font-poppins text-lg font-bold text-white mb-3">Proven Results</h4>
+<p class="font-poppins text-xs md:text-sm text-slate-400 leading-relaxed">
+Measurable performance improvements, robust scaling capabilities, and dependable partnerships with global leaders.
+</p>
+</div>
+
+<!-- Domain Expertise -->
+<div class="why-card p-8 rounded-3xl group" style="--glow-color: rgba(168, 85, 247, 0.35);">
+<div class="why-icon-wrapper w-14 h-14 rounded-2xl flex items-center justify-center mb-6 text-purple-400">
+<span class="material-symbols-outlined text-[28px]">psychology</span>
+</div>
+<h4 class="font-poppins text-lg font-bold text-white mb-3">Domain Expertise</h4>
+<p class="font-poppins text-xs md:text-sm text-slate-400 leading-relaxed">
+Expert cross-functional teams combining healthcare regulations, custom IT architectures, and advanced financial workflows.
+</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Process -->
+<section id="process" class="py-12 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 xl:px-16 max-w-container-max mx-auto overflow-hidden">
+<h2 class="font-headline-md text-2xl sm:text-headline-md text-center mb-10 sm:mb-16 md:mb-20">Our Streamlined Delivery Process</h2>
+<div class="relative">
+<!-- Timeline Line -->
+<div class="absolute top-1/2 left-0 w-full h-1 bg-primary/10 -translate-y-1/2 hidden md:block"></div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter relative">
+<div class="text-center bg-background px-4">
+<div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white mx-auto mb-6 relative z-10 font-bold">1</div>
+<h5 class="font-label-md text-label-md mb-2">Requirement Analysis</h5>
+<p class="font-body-md text-body-md text-on-surface-variant">Defining project scope and business objectives.</p>
+</div>
+<div class="text-center bg-background px-4">
+<div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white mx-auto mb-6 relative z-10 font-bold">2</div>
+<h5 class="font-label-md text-label-md mb-2">Strategic Design</h5>
+<p class="font-body-md text-body-md text-on-surface-variant">Architecting scalable solutions and workflows.</p>
+</div>
+<div class="text-center bg-background px-4">
+<div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white mx-auto mb-6 relative z-10 font-bold">3</div>
+<h5 class="font-label-md text-label-md mb-2">Execution &amp; QA</h5>
+<p class="font-body-md text-body-md text-on-surface-variant">Agile development with rigorous testing phases.</p>
+</div>
+<div class="text-center bg-background px-4">
+<div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white mx-auto mb-6 relative z-10 font-bold">4</div>
+<h5 class="font-label-md text-label-md mb-2">Delivery &amp; Support</h5>
+<p class="font-body-md text-body-md text-on-surface-variant">Continuous monitoring and proactive management.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Careers -->
+<section id="careers" class="py-12 sm:py-20 lg:py-24">
+<div class="px-4 sm:px-6 lg:px-8 xl:px-16 max-w-container-max mx-auto">
+<div class="relative rounded-3xl sm:rounded-[3rem] overflow-hidden min-h-[380px] sm:min-h-[450px] md:min-h-[500px] flex items-center">
+<img alt="Join Our Team" class="absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuApPqXq9dD5LOJl8Avs5rj96QpujdQjJcw5ictOQTtMPN5a8z06jwAiIUneCoJKi7VbwGX4EqwvBFYQd1VpdYEzYreSRS7Phy-5GTZVoVQ07KeN4Cp7dgazYzjPOR1lvco2Wfl1P7rItFuMFWsRFQkEXv71UYk_7Dg5X4S51hLF7OTBgTJNNj1A7eoeuZp4V3Mrj7_mxhdbnl19E1GrjAlBeobOU1ZrB-Jac09Xcb5SQeZqc_iPVeJ5SKvo6t10PmJ3I_XUVCFX8jGF"/>
+<div class="absolute inset-0" style="background: linear-gradient(135deg, rgba(0,64,160,0.92) 0%, rgba(0,64,160,0.7) 40%, rgba(255,80,0,0.55) 80%, transparent 100%);"></div>
+<div class="relative z-10 px-6 sm:px-12 md:px-24 max-w-2xl">
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-white mb-6">Build Your Career With Us</h2>
+<p class="font-body-lg text-body-lg text-white/80 mb-10">
+                            We're looking for passionate tech enthusiasts, medical coding specialists, and customer success leaders to join our growing global team in Hyderabad.
+                        </p>
+<button data-modal-target="apply-career" class="bg-gradient-to-r from-primary to-secondary-fixed text-on-secondary-fixed px-10 py-4 rounded-xl font-label-md text-label-md hover:scale-105 transition-transform border-none cursor-pointer">
+                            Apply Now
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section id="testimonials" class="py-12 sm:py-20 lg:py-24 bg-surface-container-low/30 overflow-hidden">
+<div class="px-4 sm:px-6 lg:px-8 xl:px-16 max-w-container-max mx-auto">
+<h2 class="font-headline-md text-2xl sm:text-headline-md text-center mb-10 sm:mb-16">What Our Clients Say</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="glass-card p-8 rounded-2xl border-white/50">
+<div class="flex gap-1 text-primary mb-6">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 italic">"Quad Matrix transformed our RCM process. Their medical coding accuracy is unparalleled, leading to a 30% reduction in claim denials."</p>
+<div>
+<p class="font-label-md text-label-md">Director of Operations</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Global Healthcare Group</p>
+</div>
+</div>
+<div class="glass-card p-8 rounded-2xl border-white/50">
+<div class="flex gap-1 text-primary mb-6">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 italic">"The IT infrastructure solution they built is rock solid. Their team acted as a true extension of our own during the migration phase."</p>
+<div>
+<p class="font-label-md text-label-md">CTO</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Fintech Innovation Lab</p>
+</div>
+</div>
+<div class="glass-card p-8 rounded-2xl border-white/50">
+<div class="flex gap-1 text-primary mb-6">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 italic">"Scaling our customer support with Quad Matrix was seamless. High-quality talent and exceptional management at every level."</p>
+<div>
+<p class="font-label-md text-label-md">COO</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Retail Tech Solutions</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Industry-Specific Excellence Grid -->
+<section id="industries" class="py-12 sm:py-20 lg:py-24 bg-white/50">
+<div class="px-4 sm:px-6 lg:px-8 xl:px-16 max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-md text-2xl sm:text-headline-md text-on-surface mb-4">Industry-Specific Excellence</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">Tailored technology and operational strategies for diverse sectors.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Healthcare -->
+<div class="bg-white p-8 rounded-[2rem] shadow-sm border border-outline-variant/20 hover:shadow-md transition-all duration-300">
+<div class="w-12 h-12 bg-primary/5 rounded-xl flex items-center justify-center mb-6 text-primary">
+<span class="material-symbols-outlined">medical_information</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm mb-3">Healthcare &amp; Pharma</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">RCM, medical coding, and HIPAA-compliant data management.</p>
+</div>
+<!-- Finance -->
+<div class="bg-white p-8 rounded-[2rem] shadow-sm border border-outline-variant/20 hover:shadow-md transition-all duration-300">
+<div class="w-12 h-12 bg-primary/5 rounded-xl flex items-center justify-center mb-6 text-primary">
+<span class="material-symbols-outlined">account_balance</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm mb-3">Finance &amp; Banking</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Secure back-office operations and fintech software solutions.</p>
+</div>
+<!-- Technology -->
+<div class="bg-white p-8 rounded-[2rem] shadow-sm border border-outline-variant/20 hover:shadow-md transition-all duration-300">
+<div class="w-12 h-12 bg-primary/5 rounded-xl flex items-center justify-center mb-6 text-primary">
+<span class="material-symbols-outlined">cloud_done</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm mb-3">Technology &amp; SaaS</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Scalable cloud infrastructure and dedicated development teams.</p>
+</div>
+<!-- Retail -->
+<div class="bg-white p-8 rounded-[2rem] shadow-sm border border-outline-variant/20 hover:shadow-md transition-all duration-300">
+<div class="w-12 h-12 bg-primary/5 rounded-xl flex items-center justify-center mb-6 text-primary">
+<span class="material-symbols-outlined">shopping_cart</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm mb-3">Retail &amp; E-commerce</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Customer support and supply chain data processing.</p>
+</div>
+<!-- Manufacturing -->
+<div class="bg-white p-8 rounded-[2rem] shadow-sm border border-outline-variant/20 hover:shadow-md transition-all duration-300">
+<div class="w-12 h-12 bg-primary/5 rounded-xl flex items-center justify-center mb-6 text-primary">
+<span class="material-symbols-outlined">precision_manufacturing</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm mb-3">Manufacturing</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">ERP implementation and logistics workforce solutions.</p>
+</div>
+<!-- Education -->
+<div class="bg-white p-8 rounded-[2rem] shadow-sm border border-outline-variant/20 hover:shadow-md transition-all duration-300">
+<div class="w-12 h-12 bg-primary/5 rounded-xl flex items-center justify-center mb-6 text-primary">
+<span class="material-symbols-outlined">school</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm mb-3">Education &amp; EdTech</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Digital transformation and student support services.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Strategic FAQ Section -->
+<section id="faq" class="py-12 sm:py-20 lg:py-24 bg-surface-container-low/50">
+<div class="px-4 sm:px-6 lg:px-8 xl:px-16 max-w-container-max mx-auto"><div class="text-center mb-16">
+<h2 class="font-headline-md text-2xl sm:text-headline-md text-on-surface mb-4">Frequently Asked Questions</h2>
+<div class="w-20 h-1 bg-secondary-fixed mx-auto rounded-full"></div>
+</div>
+<div class="max-w-3xl mx-auto space-y-4">
+<!-- FAQ Item 1 -->
+<div class="faq-item border border-outline-variant rounded-2xl overflow-hidden bg-surface-container-low transition-colors duration-300">
+<button class="faq-button w-full flex items-center justify-between p-6 text-left hover:bg-surface-container-high transition-colors">
+<span class="font-label-md text-label-md text-primary font-semibold">What is Quad Matrix's primary expertise?</span>
+<span class="faq-icon material-symbols-outlined text-primary">expand_more</span>
+</button>
+<div class="faq-content">
+<div class="px-6 pb-6">
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">We specialize in the convergence of IT Services, Medical Coding, and BPO operations, providing a holistic approach to business efficiency.</p>
+</div>
+</div>
+</div>
+<!-- FAQ Item 2 -->
+<div class="faq-item border border-outline-variant rounded-2xl overflow-hidden bg-surface-container-low transition-colors duration-300">
+<button class="faq-button w-full flex items-center justify-between p-6 text-left hover:bg-surface-container-high transition-colors">
+<span class="font-label-md text-label-md text-primary font-semibold">How do you ensure data security?</span>
+<span class="faq-icon material-symbols-outlined text-primary">expand_more</span>
+</button>
+<div class="faq-content">
+<div class="px-6 pb-6">
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">We adhere to rigorous global standards including HIPAA compliance for medical data and SOC2-aligned protocols for IT infrastructure.</p>
+</div>
+</div>
+</div>
+<!-- FAQ Item 3 -->
+<div class="faq-item border border-outline-variant rounded-2xl overflow-hidden bg-surface-container-low transition-colors duration-300">
+<button class="faq-button w-full flex items-center justify-between p-6 text-left hover:bg-surface-container-high transition-colors">
+<span class="font-label-md text-label-md text-primary font-semibold">Can you scale teams for large-scale projects?</span>
+<span class="faq-icon material-symbols-outlined text-primary">expand_more</span>
+</button>
+<div class="faq-content">
+<div class="px-6 pb-6">
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">Yes, our staffing and outsourcing models are designed for rapid scalability, supporting both project-based needs and long-term offshore teams.</p>
+</div>
+</div>
+</div>
+<!-- FAQ Item 4 -->
+<div class="faq-item border border-outline-variant rounded-2xl overflow-hidden bg-surface-container-low transition-colors duration-300">
+<button class="faq-button w-full flex items-center justify-between p-6 text-left hover:bg-surface-container-high transition-colors">
+<span class="font-label-md text-label-md text-primary font-semibold">Where are your delivery centers located?</span>
+<span class="faq-icon material-symbols-outlined text-primary">expand_more</span>
+</button>
+<div class="faq-content">
+<div class="px-6 pb-6">
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">Our primary global delivery center is in Hyderabad, India, supported by a network of regional operations.</p>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<!-- Contact -->
+<section id="contact" class="py-8 sm:py-16 lg:py-24 px-4 sm:px-6 lg:px-8 xl:px-16 max-w-container-max mx-auto">
+<div class="grid grid-cols-12 gap-8 sm:gap-12 lg:gap-16">
+<div class="col-span-12 lg:col-span-7">
+<div class="glass-card p-6 sm:p-8 lg:p-10 rounded-2xl sm:rounded-[2.5rem]">
+<h2 class="font-headline-md text-xl sm:text-2xl lg:text-headline-md mb-6 sm:mb-8">Get In Touch</h2>
+<form class="space-y-4 sm:space-y-6">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+<div class="col-span-1">
+<label class="block font-label-md text-label-md mb-2 text-xs sm:text-sm">Full Name</label>
+<input class="w-full bg-white border border-outline-variant rounded-lg sm:rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" type="text"/>
+</div>
+<div class="col-span-1">
+<label class="block font-label-md text-label-md mb-2 text-xs sm:text-sm">Email Address</label>
+<input class="w-full bg-white border border-outline-variant rounded-lg sm:rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" type="email"/>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md mb-2 text-xs sm:text-sm">Service of Interest</label>
+<select class="w-full bg-white border border-outline-variant rounded-lg sm:rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+<option>IT Services</option>
+<option>BPO Solutions</option>
+<option>Medical Coding</option>
+<option>Staffing Services</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md mb-2 text-xs sm:text-sm">Message</label>
+<textarea class="w-full bg-white border border-outline-variant rounded-lg sm:rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" rows="4"></textarea>
+</div>
+<button class="w-full bg-primary text-on-primary py-3 sm:py-4 rounded-lg sm:rounded-xl font-label-md text-label-md text-sm cta-inner-glow">Send Message</button>
+</form>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-5 flex flex-col justify-center mt-8 sm:mt-10 lg:mt-0">
+<div class="mb-8 sm:mb-10">
+<h3 class="font-headline-sm text-lg sm:text-headline-sm mb-4 sm:mb-5">Office Location</h3>
+<div class="flex items-start gap-3 sm:gap-4 mb-5 sm:mb-6">
+<span class="material-symbols-outlined text-primary text-2xl sm:text-3xl flex-shrink-0 mt-1">location_on</span>
+<p class="font-body-md text-body-md text-on-surface-variant text-xs sm:text-sm">Plot No: 703, 7th Floor, Manjeera Trinity Corporate, Kukatpally, Hyderabad, Tirumalagiri, Telangana, India, 500072</p>
+</div>
+<div class="flex items-start gap-3 sm:gap-4 mb-5 sm:mb-6">
+<span class="material-symbols-outlined text-primary text-2xl sm:text-3xl flex-shrink-0 mt-1">call</span>
+<p class="font-body-md text-body-md text-on-surface-variant text-xs sm:text-sm">+91 9182021064</p>
+</div>
+<div class="flex items-start gap-3 sm:gap-4">
+<span class="material-symbols-outlined text-primary text-2xl sm:text-3xl flex-shrink-0 mt-1">mail</span>
+<p class="font-body-md text-body-md text-on-surface-variant text-xs sm:text-sm">info@qmatrixsoft.com</p>
+</div>
+</div>
+<div class="rounded-2xl sm:rounded-3xl overflow-hidden h-48 sm:h-64 shadow-lg">
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.5617073717235!2d78.44980531177495!3d17.388454202670486!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb93b8e5c5c5c5%3A0x1234567890abcdef!2sManjeera%20Trinity%20Corporate%2C%20Kukatpally%2C%20Hyderabad!5e0!3m2!1sen!2sin!4v1685097846123" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<!-- Lead Capture Modal -->
+<div id="leadModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-md z-50 flex items-center justify-center p-4 transition-all duration-300">
+<div class="glass-card relative bg-white/80 backdrop-blur-2xl border border-white/50 shadow-[0_8px_30px_rgb(0,0,0,0.12)] rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto [&::-webkit-scrollbar]:hidden" style="scrollbar-width: none; -ms-overflow-style: none;">
+<button onclick="closeLeadModal()" class="absolute top-4 right-4 text-on-surface/60 hover:text-primary transition-colors focus:outline-none z-10">
+<span class="material-symbols-outlined text-[28px]">close</span>
+</button>
+
+<div class="p-8 pb-4">
+    <div class="flex flex-col items-center mb-2">
+        <img alt="Q Matrix Logo" class="h-16 w-auto object-contain mb-4" src="QMatrix- Logo.jpeg"/>
+        <h2 class="font-poppins text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary-fixed">Free Consultation</h2>
+        <p class="text-xs text-on-surface-variant text-center mt-1 font-poppins">Let's discuss how we can help your business.</p>
+    </div>
+</div>
+
+<form id="leadCaptureForm" class="px-8 pb-8 space-y-4" onsubmit="submitLeadForm(event)">
+<div>
+<label class="block font-poppins text-xs font-semibold text-on-surface-variant mb-1 uppercase tracking-wider">Full Name</label>
+<div class="relative">
+    <span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline-variant text-[20px]">person</span>
+    <input type="text" name="name" required class="w-full bg-white/60 backdrop-blur-sm border border-outline-variant/50 rounded-xl pl-11 pr-4 py-3 focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-sm font-poppins" placeholder="John Doe"/>
+</div>
+</div>
+
+<div>
+<label class="block font-poppins text-xs font-semibold text-on-surface-variant mb-1 uppercase tracking-wider">Email Address</label>
+<div class="relative">
+    <span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline-variant text-[20px]">mail</span>
+    <input type="email" name="email" required class="w-full bg-white/60 backdrop-blur-sm border border-outline-variant/50 rounded-xl pl-11 pr-4 py-3 focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-sm font-poppins" placeholder="john@example.com"/>
+</div>
+</div>
+
+<div>
+<label class="block font-poppins text-xs font-semibold text-on-surface-variant mb-1 uppercase tracking-wider">Phone Number</label>
+<div class="relative">
+    <span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline-variant text-[20px]">phone</span>
+    <input type="tel" name="phone" required class="w-full bg-white/60 backdrop-blur-sm border border-outline-variant/50 rounded-xl pl-11 pr-4 py-3 focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-sm font-poppins" placeholder="+91 XXXXXXXXXX"/>
+</div>
+</div>
+
+<div>
+<label class="block font-poppins text-xs font-semibold text-on-surface-variant mb-1 uppercase tracking-wider">Service Interest</label>
+<div class="relative">
+    <span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline-variant text-[20px]">cases</span>
+    <select name="service" class="w-full bg-white/60 backdrop-blur-sm border border-outline-variant/50 rounded-xl pl-11 pr-4 py-3 focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-sm font-poppins appearance-none">
+    <option>— Select Service —</option>
+    <option>IT Services</option>
+    <option>BPO Solutions</option>
+    <option>Medical Coding</option>
+    <option>Staffing Services</option>
+    <option>Other</option>
+    </select>
+    <span class="absolute right-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline-variant text-[20px] pointer-events-none">expand_more</span>
+</div>
+</div>
+
+<div>
+<label class="block font-poppins text-xs font-semibold text-on-surface-variant mb-1 uppercase tracking-wider">Message</label>
+<textarea name="message" rows="3" class="w-full bg-white/60 backdrop-blur-sm border border-outline-variant/50 rounded-xl px-4 py-3 focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-sm font-poppins" placeholder="Tell us about your needs..."></textarea>
+</div>
+
+<button type="submit" class="w-full mt-2 bg-gradient-to-r from-primary to-secondary text-white font-poppins font-semibold py-3.5 rounded-xl hover:shadow-[0_8px_20px_rgba(255,80,0,0.3)] hover:-translate-y-0.5 transition-all duration-300">
+Request Proposal
+</button>
+
+<p class="text-[10px] text-on-surface-variant text-center mt-4">We'll get back to you within 24 hours</p>
+</form>
+</div>
+</div>
+
+<!-- Floating Contact Buttons -->
+<div class="fixed bottom-4 sm:bottom-6 right-4 sm:right-6 flex flex-col gap-4 z-40">
+<!-- WhatsApp Button -->
+<a href="https://wa.me/919182021064?text=Hello%20Quad%20Matrix%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services." target="_blank" rel="noopener noreferrer" class="group relative flex items-center gap-3 justify-end">
+<div class="hidden sm:flex items-center gap-2 bg-white rounded-full px-4 py-3 shadow-lg border border-outline-variant/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<span class="font-poppins text-sm font-semibold text-on-surface whitespace-nowrap">Chat on WhatsApp</span>
+</div>
+<div class="w-12 sm:w-14 h-12 sm:h-14 rounded-full bg-[#25D366] hover:bg-[#20BA5A] text-white flex items-center justify-center shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-110 animate-bounce">
+<span class="material-symbols-outlined text-2xl sm:text-3xl">forum</span>
+</div>
+</a>
+<!-- Call Button -->
+<a href="tel:+919182021064" class="group relative flex items-center gap-3 justify-end">
+<div class="hidden sm:flex items-center gap-2 bg-white rounded-full px-4 py-3 shadow-lg border border-outline-variant/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<span class="font-poppins text-sm font-semibold text-on-surface whitespace-nowrap">Call Now</span>
+</div>
+<div class="w-12 sm:w-14 h-12 sm:h-14 rounded-full bg-primary hover:bg-[#0035A0] text-white flex items-center justify-center shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-110">
+<span class="material-symbols-outlined text-2xl sm:text-3xl">call</span>
+</div>
+</a>
+</div>
+<!-- Footer -->
+<footer class="bg-[#0a0500] text-surface-container-lowest pt-20 pb-10" style="border-top: 3px solid; border-image: linear-gradient(90deg, #0040a0 0%, #ff8010 50%, #ffa010 100%) 1;">
+<div class="grid grid-cols-12 gap-gutter px-4 sm:px-6 lg:px-8 xl:px-16 max-w-container-max mx-auto mb-20">
+<div class="col-span-12 lg:col-span-4">
+<img alt="Q Matrix Software Solutions Pvt Ltd" class="h-14 w-auto max-w-[280px] object-contain object-left mb-6" src="QMatrix- Logo.jpeg"/>
+<p class="font-body-md text-body-md text-surface-variant/70 mb-8 max-w-xs">
+                    Leading the future of IT and BPO operations through precision, innovation, and expert talent.
+                </p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">public</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">work</span>
+</a>
+</div>
+</div>
+<div class="col-span-6 lg:col-span-2">
+<h6 class="font-label-md text-label-md mb-6 uppercase tracking-wider">Services</h6>
+<ul class="space-y-4 font-body-md text-body-md text-surface-variant/70">
+<li class=""><a class="hover:text-primary-fixed transition-colors" href="#services">IT Consulting</a></li>
+<li class=""><a class="hover:text-primary-fixed transition-colors" href="#services">Medical Coding</a></li>
+<li class=""><a class="hover:text-primary-fixed transition-colors" href="#services">BPO Outsourcing</a></li>
+<li class=""><a class="hover:text-primary-fixed transition-colors" href="#services">Global Staffing</a></li>
+</ul>
+</div>
+<div class="col-span-6 lg:col-span-2">
+<h6 class="font-label-md text-label-md mb-6 uppercase tracking-wider">Company</h6>
+<ul class="space-y-4 font-body-md text-body-md text-surface-variant/70">
+<li class=""><a class="hover:text-primary-fixed transition-colors" href="#about">About Us</a></li>
+<li class=""><a class="hover:text-primary-fixed transition-colors" href="#careers">Careers</a></li>
+<li class=""><a class="hover:text-primary-fixed transition-colors" href="#testimonials">Case Studies</a></li>
+<li class=""><a class="hover:text-primary-fixed transition-colors" href="#faq">News</a></li>
+</ul>
+</div>
+<div class="col-span-12 lg:col-span-4">
+<h6 class="font-label-md text-label-md mb-6 uppercase tracking-wider">Newsletter</h6>
+<p class="font-body-md text-body-md text-surface-variant/70 mb-6">Stay updated with latest IT trends and BPO insights.</p>
+<div class="flex gap-2">
+<input class="bg-white/5 border border-white/20 rounded-xl px-4 py-3 flex-grow focus:ring-1 focus:ring-secondary outline-none" placeholder="Enter email" type="email"/>
+<button class="bg-secondary text-white px-6 rounded-xl font-label-md hover:bg-tertiary transition-colors">Join</button>
+</div>
+</div>
+</div>
+<div class="border-t border-white/10 pt-10 px-4 sm:px-6 lg:px-8 xl:px-16 max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 font-body-md text-body-md text-surface-variant/70">
+<p>© 2026 Quad Matrix Software Solutions. All rights reserved.</p>
+<span class="hidden sm:inline">|</span>
+<p>Powered By <a class="text-primary-fixed hover:text-secondary-fixed transition-colors font-semibold" href="https://www.theupliv.com" target="_blank" rel="noopener noreferrer">Upliv</a></p>
+</div>
+<div class="flex gap-8 font-body-md text-body-md text-surface-variant/70">
+<a class="hover:text-primary-fixed transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary-fixed transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary-fixed transition-colors" href="#">Cookie Settings</a>
+</div>
+</div>
+</footer>
+<!-- Toast Notification Container -->
+<div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-3 pointer-events-none"></div>
+
+<!-- Custom Glassmorphic Modal -->
+<div id="custom-modal" class="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-all duration-300">
+    <div class="glass-card w-full max-w-xl rounded-3xl p-6 sm:p-8 transform scale-95 opacity-0 transition-all duration-300 flex flex-col relative max-h-[90vh] overflow-y-auto text-on-surface [&::-webkit-scrollbar]:hidden" style="scrollbar-width: none; -ms-overflow-style: none;">
+        <button id="modal-close" class="absolute top-4 right-4 text-on-surface/60 hover:text-primary transition-colors focus:outline-none">
+            <span class="material-symbols-outlined text-[28px]">close</span>
+        </button>
+        <div id="modal-content" class="mt-2">
+            <!-- Dynamic content goes here -->
+        </div>
+    </div>
+</div>
+
+<script>
+        // Micro-interactions and floating effects
+        document.addEventListener('DOMContentLoaded', () => {
+            const floatElements = document.querySelectorAll('.animate-float');
+            floatElements.forEach(el => {
+                let deg = 0;
+                setInterval(() => {
+                    deg += 0.05;
+                    const y = Math.sin(deg) * 15;
+                    el.style.transform = `translateY(${y}px)`;
+                }, 20);
+            });
+
+            // Header scroll + mobile menu
+            const header = document.getElementById('site-header');
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileNav = document.getElementById('mobile-nav');
+            const navPills = document.querySelectorAll('.nav-pill');
+
+            window.addEventListener('scroll', () => {
+                header.classList.toggle('is-scrolled', window.pageYOffset > 24);
+            }, { passive: true });
+
+            menuToggle?.addEventListener('click', () => {
+                const isOpen = mobileNav.classList.toggle('is-open');
+                menuToggle.classList.toggle('is-open', isOpen);
+                menuToggle.setAttribute('aria-expanded', isOpen);
+            });
+
+            // Active navpill updating and smooth scrolling
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href === '#') return;
+                    e.preventDefault();
+
+                    const target = document.querySelector(href);
+                    if (target) {
+                        // Close mobile menu if open
+                        mobileNav?.classList.remove('is-open');
+                        menuToggle?.classList.remove('is-open');
+                        menuToggle?.setAttribute('aria-expanded', 'false');
+
+                        // Smooth scroll
+                        const headerOffset = 90;
+                        const elementPosition = target.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: 'smooth'
+                        });
+
+                        // Update active state
+                        navPills.forEach(l => l.classList.remove('is-active'));
+                        document.querySelectorAll(`.nav-pill[href="${href}"]`).forEach(l => l.classList.add('is-active'));
+                    }
+                });
+            });
+
+            // Glass card hover glow (Services)
+            document.querySelectorAll('.service-card').forEach(card => {
+                card.addEventListener('pointermove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = ((e.clientX - rect.left) / rect.width) * 100;
+                    const y = ((e.clientY - rect.top) / rect.height) * 100;
+                    card.style.setProperty('--x', `${x}%`);
+                    card.style.setProperty('--y', `${y}%`);
+                });
+            });
+
+            // FAQ Accordion
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                const button = item.querySelector('.faq-button');
+                const content = item.querySelector('.faq-content');
+                
+                button.addEventListener('click', () => {
+                    const isActive = item.classList.contains('is-active');
+                    
+                    // Close all active items
+                    faqItems.forEach(otherItem => {
+                        otherItem.classList.remove('is-active');
+                        otherItem.querySelector('.faq-content').style.maxHeight = null;
+                        otherItem.querySelector('.faq-content').style.opacity = null;
+                    });
+                    
+                    // Open the clicked one if it wasn't active
+                    if (!isActive) {
+                        item.classList.add('is-active');
+                        content.style.maxHeight = content.scrollHeight + 'px';
+                        content.style.opacity = '1';
+                    }
+                });
+            });
+
+            // Toast system
+            window.showToast = function(message, type = 'success') {
+                const container = document.getElementById('toast-container');
+                const toast = document.createElement('div');
+                toast.className = `glass-card pointer-events-auto px-5 py-3 rounded-2xl flex items-center gap-3 border shadow-lg transform translate-y-2 opacity-0 transition-all duration-300 text-sm font-semibold font-poppins`;
+                
+                let icon = 'check_circle';
+                let iconColor = 'text-green-500';
+                if (type === 'error') {
+                    icon = 'error';
+                    iconColor = 'text-red-500';
+                } else if (type === 'info') {
+                    icon = 'info';
+                    iconColor = 'text-blue-500';
+                }
+
+                toast.innerHTML = `
+                    <span class="material-symbols-outlined ${iconColor}">${icon}</span>
+                    <span>${message}</span>
+                `;
+
+                container.appendChild(toast);
+
+                // Animate in
+                setTimeout(() => {
+                    toast.classList.remove('translate-y-2', 'opacity-0');
+                }, 10);
+
+                // Remove after 4 seconds
+                setTimeout(() => {
+                    toast.classList.add('translate-y-2', 'opacity-0');
+                    setTimeout(() => {
+                        toast.remove();
+                    }, 300);
+                }, 4000);
+            };
+
+            // Modal controller
+            const modal = document.getElementById('custom-modal');
+            const modalClose = document.getElementById('modal-close');
+            const modalContent = document.getElementById('modal-content');
+
+            function openModal(contentHtml) {
+                modalContent.innerHTML = contentHtml;
+                modal.classList.remove('opacity-0', 'pointer-events-none');
+                setTimeout(() => {
+                    const innerCard = modal.querySelector('.glass-card');
+                    innerCard.classList.remove('scale-95', 'opacity-0');
+                }, 50);
+            }
+
+            window.closeModal = function() {
+                const innerCard = modal.querySelector('.glass-card');
+                innerCard.classList.add('scale-95', 'opacity-0');
+                setTimeout(() => {
+                    modal.classList.add('opacity-0', 'pointer-events-none');
+                }, 150);
+            };
+
+            modalClose.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+
+            // Modal data
+            const modalData = {
+                'partner': {
+                    title: 'Trusted IT & BPO Partner',
+                    subtitle: 'Robust Enterprise Solutions',
+                    html: `
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
+                                <span class="material-symbols-outlined text-[28px]">handshake</span>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold font-poppins text-primary">Trusted IT & BPO Partner</h3>
+                                <p class="text-xs text-on-surface-variant font-poppins">Enterprise Class Infrastructure & Support</p>
+                            </div>
+                        </div>
+                        <div class="space-y-4 font-poppins text-sm leading-relaxed text-on-surface-variant">
+                            <p>Quad Matrix delivers high-value IT services and BPO operations aligned with rigorous global standards. We provide customizable SLA terms, 24/7 business continuity, and transparent KPI metrics for all projects.</p>
+                            <p class="font-semibold text-on-surface">Key Highlights:</p>
+                            <ul class="list-disc pl-5 space-y-2">
+                                <li>State-of-the-art infrastructure in Hyderabad</li>
+                                <li>Robust multi-tier backup and power redundancy</li>
+                                <li>Detailed real-time dashboards and SLA tracking</li>
+                                <li>Flexible commercial engagement models</li>
+                            </ul>
+                        </div>
+                        <div class="mt-8 flex justify-end gap-3">
+                            <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl border border-outline-variant hover:bg-surface-container-high transition-colors font-semibold">Close</button>
+                            <a href="#contact" onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-primary text-on-primary font-semibold hover:shadow-lg transition-all">Get in Touch</a>
+                        </div>
+                    `
+                },
+                'medical-coding-trust': {
+                    title: 'Certified Medical Coding Experts',
+                    subtitle: '99.2% Accuracy, HIPAA-Compliant Operations',
+                    html: `
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
+                                <span class="material-symbols-outlined text-[28px]">verified</span>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold font-poppins text-primary">Certified Medical Coding</h3>
+                                <p class="text-xs text-on-surface-variant font-poppins">Compliance-First Quality & Audit Readiness</p>
+                            </div>
+                        </div>
+                        <div class="space-y-4 font-poppins text-sm leading-relaxed text-on-surface-variant">
+                            <p>Our certified AAPC coding experts handle specialized chart audits, inpatient/outpatient coding, and comprehensive revenue cycle management (RCM) solutions with strict HIPAA adherence.</p>
+                            <p class="font-semibold text-on-surface">Compliance Standards:</p>
+                            <ul class="list-disc pl-5 space-y-2">
+                                <li>ICD-10-CM, ICD-10-PCS, CPT, and HCPCS Level II coding</li>
+                                <li>Regular internal quality audits and performance reporting</li>
+                                <li>HIPAA-compliant secure servers and encrypted file sharing</li>
+                                <li>Experienced specialty coders (Cardiology, Orthopedics, E/M, etc.)</li>
+                            </ul>
+                        </div>
+                        <div class="mt-8 flex justify-end gap-3">
+                            <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl border border-outline-variant hover:bg-surface-container-high transition-colors font-semibold">Close</button>
+                            <a href="#contact" onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-primary text-on-primary font-semibold hover:shadow-lg transition-all">Get in Touch</a>
+                        </div>
+                    `
+                },
+                'hyderabad-presence': {
+                    title: 'Hyderabad Based Delivery Hub',
+                    subtitle: 'Direct Team Management & Support',
+                    html: `
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
+                                <span class="material-symbols-outlined text-[28px]">location_on</span>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold font-poppins text-primary">Hyderabad Delivery Center</h3>
+                                <p class="text-xs text-on-surface-variant font-poppins">Connecting Local Tech Expertise with Global Projects</p>
+                            </div>
+                        </div>
+                        <div class="space-y-4 font-poppins text-sm leading-relaxed text-on-surface-variant">
+                            <p>Based in the technology corridor of Kukatpally, Hyderabad, our team benefits from premium infrastructure and a massive pool of engineering, healthcare, and customer support talent.</p>
+                            <p class="font-semibold text-on-surface">Location Benefits:</p>
+                            <ul class="list-disc pl-5 space-y-2">
+                                <li>Access to certified developers and medical coders</li>
+                                <li>Excellent local transport links for stable operations</li>
+                                <li>Direct visitor hosting and local team interactions</li>
+                                <li>Highly competitive operational costs passed directly to clients</li>
+                            </ul>
+                        </div>
+                        <div class="mt-8 flex justify-end gap-3">
+                            <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl border border-outline-variant hover:bg-surface-container-high transition-colors font-semibold">Close</button>
+                            <a href="#contact" onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-primary text-on-primary font-semibold hover:shadow-lg transition-all">Get in Touch</a>
+                        </div>
+                    `
+                },
+                'workforce': {
+                    title: 'Scalable Workforce Solutions',
+                    subtitle: 'Rapid Scaling & Hybrid Team Architectures',
+                    html: `
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
+                                <span class="material-symbols-outlined text-[28px]">groups</span>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold font-poppins text-primary">Scalable Workforce</h3>
+                                <p class="text-xs text-on-surface-variant font-poppins">Flexible staffing models optimized for business speed</p>
+                            </div>
+                        </div>
+                        <div class="space-y-4 font-poppins text-sm leading-relaxed text-on-surface-variant">
+                            <p>We provide contract staffing, dedicated remote offshore teams, and direct hire placement to support project surges, seasonal demands, and rapid development sprints.</p>
+                            <p class="font-semibold text-on-surface">How We Deliver:</p>
+                            <ul class="list-disc pl-5 space-y-2">
+                                <li>Pre-vetted engineering and BPO talent ready to deploy</li>
+                                <li>Efficient onboarding and standard work environment setup</li>
+                                <li>Comprehensive HR management, payroll, and local compliance</li>
+                                <li>Elastic scale: easily adjust team size to match budget requirements</li>
+                            </ul>
+                        </div>
+                        <div class="mt-8 flex justify-end gap-3">
+                            <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl border border-outline-variant hover:bg-surface-container-high transition-colors font-semibold">Close</button>
+                            <a href="#contact" onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-primary text-on-primary font-semibold hover:shadow-lg transition-all">Get in Touch</a>
+                        </div>
+                    `
+                },
+                'service-it': {
+                    title: 'IT Services Overview',
+                    subtitle: 'Web, Cloud, CRM & Cyber Security',
+                    html: `
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
+                                <span class="material-symbols-outlined text-[28px]">developer_mode</span>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold font-poppins text-primary">Enterprise IT Services</h3>
+                                <p class="text-xs text-on-surface-variant font-poppins">Future-Proof Technical Solutions</p>
+                            </div>
+                        </div>
+                        <div class="space-y-4 font-poppins text-sm leading-relaxed text-on-surface-variant">
+                            <p>Our engineering division builds robust web & app ecosystems, implements secure cloud configurations, customizes CRM systems, and runs exhaustive cybersecurity assessments.</p>
+                            <p class="font-semibold text-on-surface">Core Areas:</p>
+                            <ul class="list-disc pl-5 space-y-2">
+                                <li><strong>Full-Stack Development:</strong> Node.js, React, Python, Java, PHP</li>
+                                <li><strong>Cloud Migration:</strong> AWS, Azure, Google Cloud setups</li>
+                                <li><strong>CRM Customization:</strong> Salesforce, Zoho, HubSpot integrations</li>
+                                <li><strong>Cyber Security:</strong> Vulnerability assessments and secure architectures</li>
+                            </ul>
+                        </div>
+                        <div class="mt-8 flex justify-end gap-3">
+                            <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl border border-outline-variant hover:bg-surface-container-high transition-colors font-semibold">Close</button>
+                            <a href="#contact" onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-primary text-on-primary font-semibold hover:shadow-lg transition-all">Request Proposal</a>
+                        </div>
+                    `
+                },
+                'service-bpo': {
+                    title: 'BPO Services Overview',
+                    subtitle: 'Back Office, Care & Technical Support',
+                    html: `
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-12 h-12 bg-secondary/10 rounded-xl flex items-center justify-center text-secondary">
+                                <span class="material-symbols-outlined text-[28px]">support_agent</span>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold font-poppins text-secondary">BPO & Operations</h3>
+                                <p class="text-xs text-on-surface-variant font-poppins">Streamlined Front & Back Office Workflows</p>
+                            </div>
+                        </div>
+                        <div class="space-y-4 font-poppins text-sm leading-relaxed text-on-surface-variant">
+                            <p>We optimize operational pipelines with dedicated teams for data processing, customer care, tech support, and transaction monitoring.</p>
+                            <p class="font-semibold text-on-surface">Core Areas:</p>
+                            <ul class="list-disc pl-5 space-y-2">
+                                <li><strong>Customer Support:</strong> Omnichannel voice, email, and live chat</li>
+                                <li><strong>Data Processing:</strong> High-speed data entry, verification, and cleaning</li>
+                                <li><strong>Technical Support:</strong> Tier-1 and Tier-2 software diagnostics</li>
+                                <li><strong>Back Office Support:</strong> Order fulfillment and billing assistance</li>
+                            </ul>
+                        </div>
+                        <div class="mt-8 flex justify-end gap-3">
+                            <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl border border-outline-variant hover:bg-surface-container-high transition-colors font-semibold">Close</button>
+                            <a href="#contact" onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-secondary text-white font-semibold hover:shadow-lg transition-all">Request Proposal</a>
+                        </div>
+                    `
+                },
+                'service-medical': {
+                    title: 'Medical Coding Solutions',
+                    subtitle: 'Certified, High-Precision Healthcare RCM',
+                    html: `
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center text-red-600">
+                                <span class="material-symbols-outlined text-[28px]">emergency</span>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold font-poppins text-red-600">Medical Coding Services</h3>
+                                <p class="text-xs text-on-surface-variant font-poppins">Compliance, Audits & RCM Optimization</p>
+                            </div>
+                        </div>
+                        <div class="space-y-4 font-poppins text-sm leading-relaxed text-on-surface-variant">
+                            <p>Our CPC-certified medical coding teams optimize revenue cycles and minimize claim denials using modern compliance rules and precise audits.</p>
+                            <p class="font-semibold text-on-surface">Core Areas:</p>
+                            <ul class="list-disc pl-5 space-y-2">
+                                <li><strong>Certified Coding:</strong> Accurate ICD-10-CM, CPT, and HCPCS coding</li>
+                                <li><strong>RCM Optimization:</strong> End-to-end medical billing and claim workflows</li>
+                                <li><strong>Denial Management:</strong> Audit-backed claim correction and appeals</li>
+                                <li><strong>Compliance Auditing:</strong> Proactive coding audits to ensure compliance</li>
+                            </ul>
+                        </div>
+                        <div class="mt-8 flex justify-end gap-3">
+                            <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl border border-outline-variant hover:bg-surface-container-high transition-colors font-semibold">Close</button>
+                            <a href="#contact" onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-red-600 text-white font-semibold hover:shadow-lg transition-all">Request Proposal</a>
+                        </div>
+                    `
+                },
+                'service-staffing': {
+                    title: 'Workforce & Staffing Solutions',
+                    subtitle: 'IT Talent, Managed Teams & Executive Search',
+                    html: `
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-12 h-12 bg-yellow-100 rounded-xl flex items-center justify-center text-yellow-600">
+                                <span class="material-symbols-outlined text-[28px]">badge</span>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold font-poppins text-yellow-600">Workforce Solutions</h3>
+                                <p class="text-xs text-on-surface-variant font-poppins">On-Demand Talent Acquisition</p>
+                            </div>
+                        </div>
+                        <div class="space-y-4 font-poppins text-sm leading-relaxed text-on-surface-variant">
+                            <p>We source top-tier engineering, healthcare operations, and corporate leadership profiles to scale up your workforce dynamically.</p>
+                            <p class="font-semibold text-on-surface">Core Areas:</p>
+                            <ul class="list-disc pl-5 space-y-2">
+                                <li><strong>IT Recruitment:</strong> Vetted full-stack engineers and UI/UX designers</li>
+                                <li><strong>Remote Offshore Teams:</strong> Managed hybrid team models in Hyderabad</li>
+                                <li><strong>Contract Staffing:</strong> Dynamic team scaling for active project sprints</li>
+                                <li><strong>Executive Placement:</strong> Headhunting for senior leadership roles</li>
+                            </ul>
+                        </div>
+                        <div class="mt-8 flex justify-end gap-3">
+                            <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl border border-outline-variant hover:bg-surface-container-high transition-colors font-semibold">Close</button>
+                            <a href="#contact" onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-yellow-600 text-white font-semibold hover:shadow-lg transition-all">Get in Touch</a>
+                        </div>
+                    `
+                },
+                'apply-career': {
+                    title: '',
+                    subtitle: '',
+                    html: `
+                        <div class="flex flex-col items-center mb-6 pt-2">
+                            <img alt="Q Matrix Logo" class="h-16 w-auto object-contain mb-4" src="QMatrix- Logo.jpeg"/>
+                            <h2 class="font-poppins text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary-fixed">Join Quad Matrix</h2>
+                            <p class="text-xs text-on-surface-variant text-center mt-1 font-poppins">Start your career journey with us</p>
+                        </div>
+                        <form id="career-form" class="space-y-4 font-poppins text-sm px-2">
+                            <div>
+                                <label class="block font-semibold mb-1 text-xs uppercase tracking-wider text-on-surface-variant">Full Name</label>
+                                <div class="relative">
+                                    <span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline-variant text-[20px]">person</span>
+                                    <input required class="w-full bg-white/60 backdrop-blur-sm border border-outline-variant/50 rounded-xl pl-11 pr-4 py-3 focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all" type="text" id="career-name" placeholder="John Doe" />
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block font-semibold mb-1 text-xs uppercase tracking-wider text-on-surface-variant">Email Address</label>
+                                <div class="relative">
+                                    <span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline-variant text-[20px]">mail</span>
+                                    <input required class="w-full bg-white/60 backdrop-blur-sm border border-outline-variant/50 rounded-xl pl-11 pr-4 py-3 focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all" type="email" id="career-email" placeholder="john@example.com" />
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block font-semibold mb-1 text-xs uppercase tracking-wider text-on-surface-variant">Position of Interest</label>
+                                <div class="relative">
+                                    <span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline-variant text-[20px]">work</span>
+                                    <select required class="w-full bg-white/60 backdrop-blur-sm border border-outline-variant/50 rounded-xl pl-11 pr-4 py-3 focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all appearance-none" id="career-role">
+                                        <option value="IT Developer">IT Software Developer</option>
+                                        <option value="Medical Coder">AAPC Certified Medical Coder</option>
+                                        <option value="BPO Associate">BPO Customer Care Specialist</option>
+                                        <option value="HR Recruiter">HR Recruiter / Staffing Partner</option>
+                                    </select>
+                                    <span class="absolute right-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline-variant text-[20px] pointer-events-none">expand_more</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block font-semibold mb-1 text-xs uppercase tracking-wider text-on-surface-variant">Brief Message / Core Skills</label>
+                                <textarea class="w-full bg-white/60 backdrop-blur-sm border border-outline-variant/50 rounded-xl px-4 py-3 focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all" id="career-message" rows="3" placeholder="Tell us about your background..."></textarea>
+                            </div>
+                            <div class="mt-8 flex justify-end gap-3 pb-2 pt-2">
+                                <button type="button" onclick="closeModal()" class="px-5 py-3 rounded-xl border border-outline-variant/50 hover:bg-white/80 hover:border-outline-variant transition-colors font-semibold">Cancel</button>
+                                <button type="submit" class="px-6 py-3 rounded-xl bg-gradient-to-r from-primary to-secondary text-white font-semibold hover:shadow-[0_8px_20px_rgba(255,80,0,0.3)] hover:-translate-y-0.5 transition-all">Submit Application</button>
+                            </div>
+                        </form>
+                    `
+                }
+            };
+
+            // Hook up details/modal buttons
+            document.body.addEventListener('click', (e) => {
+                const targetBtn = e.target.closest('[data-modal-target]');
+                if (targetBtn) {
+                    const key = targetBtn.getAttribute('data-modal-target');
+                    if (modalData[key]) {
+                        openModal(modalData[key].html);
+
+                        // If it's the career form modal, hook up submission handler
+                        if (key === 'apply-career') {
+                            const careerForm = document.getElementById('career-form');
+                            careerForm.addEventListener('submit', (ev) => {
+                                ev.preventDefault();
+                                const name = document.getElementById('career-name').value;
+                                const role = document.getElementById('career-role').value;
+                                showToast(`Application submitted successfully for ${role}! Thanks, ${name}.`, 'success');
+                                closeModal();
+                            });
+                        }
+                    }
+                }
+            });
+
+            // Hook up forms (Contact Form)
+            const contactForm = document.querySelector('#contact form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    const nameInput = contactForm.querySelector('input[type="text"]');
+                    const emailInput = contactForm.querySelector('input[type="email"]');
+                    const serviceSelect = contactForm.querySelector('select');
+                    const messageTextarea = contactForm.querySelector('textarea');
+
+                    const name = nameInput?.value || 'User';
+                    const service = serviceSelect?.value || 'IT Services';
+
+                    showToast(`Thank you, ${name}! Your message regarding "${service}" has been received. Our team will contact you shortly.`, 'success');
+                    
+                    // Clear inputs
+                    if (nameInput) nameInput.value = '';
+                    if (emailInput) emailInput.value = '';
+                    if (messageTextarea) messageTextarea.value = '';
+                });
+            }
+
+            // Hook up newsletter
+            const newsletterBtn = document.querySelector('footer button');
+            const newsletterInput = document.querySelector('footer input');
+            
+            if (newsletterBtn && newsletterInput) {
+                const submitNewsletter = () => {
+                    const email = newsletterInput.value;
+                    if (!email || !email.includes('@')) {
+                        showToast('Please enter a valid email address.', 'error');
+                        return;
+                    }
+                    showToast('Subscription successful! Welcome to the Quad Matrix newsletter.', 'success');
+                    newsletterInput.value = '';
+                };
+
+                newsletterBtn.addEventListener('click', submitNewsletter);
+                newsletterInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') submitNewsletter();
+                });
+            }
+        });
+
+        // Lead Capture Modal Functions
+        function openLeadModal() {
+            const modal = document.getElementById('leadModal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLeadModal() {
+            const modal = document.getElementById('leadModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function submitLeadForm(event) {
+            event.preventDefault();
+            const form = document.getElementById('leadCaptureForm');
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData);
+            
+            // Log the data (in production, send to backend)
+            console.log('Lead captured:', data);
+            
+            showToast('Thank you! We will contact you shortly.', 'success');
+            form.reset();
+            closeLeadModal();
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('leadModal')?.addEventListener('click', (e) => {
+            if (e.target.id === 'leadModal') {
+                closeLeadModal();
+            }
+        });
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLeadModal();
+            }
+        });
+    </script>
+</body></html>
